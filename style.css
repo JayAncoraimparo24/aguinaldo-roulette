@@ -268,3 +268,7 @@ body::after {
 }
 @keyframes snowfall { to { transform: translateY(400px); } }
 @media (prefers-reduced-motion: reduce) { body::after { display: none; } }
+
+/* Snow stays behind the boxes; boxes share one soft corner. */
+body::after { z-index: -1; }
+#name-form, .ring, .total, .card.winner { border-radius: 14px; }
