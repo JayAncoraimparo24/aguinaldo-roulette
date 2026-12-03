@@ -198,3 +198,6 @@ input { border-width: 0 0 2px; border-radius: 0; font-size: 1.1rem; }
 .button:not(.button-small) { border-radius: 40px; }
 .title-main { font-size: clamp(1.6rem, 8vw, 2.9rem); }
 .show-ninong { font-weight: 700; font-size: 1.15rem; color: var(--red); }
+
+/* Candy cane stripe under the header. */
+.header { border-bottom: 10px solid; border-image: repeating-linear-gradient(45deg, var(--red) 0 10px, var(--white) 10px 20px) 10; }
