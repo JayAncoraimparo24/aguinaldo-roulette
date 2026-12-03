@@ -201,3 +201,70 @@ input { border-width: 0 0 2px; border-radius: 0; font-size: 1.1rem; }
 
 /* Candy cane stripe under the header. */
 .header { border-bottom: 10px solid; border-image: repeating-linear-gradient(45deg, var(--red) 0 10px, var(--white) 10px 20px) 10; }
+
+/* The candy cane stripes move slowly (header and footer). */
+.header { position: relative; border: 0; padding-bottom: 26px; }
+footer { position: relative; padding-top: 28px; }
+.header::after, footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: repeating-linear-gradient(45deg, var(--red) 0 10px, var(--white) 10px 20px);
+  background-size: 28.284px 100%;
+  background-image: linear-gradient(135deg, var(--red) 25%, var(--white) 25% 50%, var(--red) 50% 75%, var(--white) 75%);
+  animation: candy 1.6s linear infinite;
+}
+.header::after { bottom: 0; }
+footer::before { top: 0; }
+@keyframes candy { to { background-position: 28.284px 0; } }
+
+/* The portrait hangs like a Christmas ball. */
+.portrait { position: relative; padding-top: 26px; }
+.portrait::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -12px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+}
+.portrait::after {
+  content: "";
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  width: 44px;
+  height: 16px;
+  margin-left: -22px;
+  background: var(--gold);
+  border-radius: 4px;
+}
+.santa { border: 6px solid var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .header::after, footer::before { animation: none; }
+}
+/* A few slow snowflakes, unevenly placed. They never block taps. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -400px 0 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 37px 52px, #fff 0 3px, rgba(110, 140, 170, 0.4) 3.5px 4px, transparent 4.5px) 0 0 / 397px 400px,
+    radial-gradient(circle at 211px 18px, #fff 0 2px, rgba(110, 140, 170, 0.4) 2.5px 3px, transparent 3.5px) 0 0 / 397px 400px,
+    radial-gradient(circle at 318px 140px, #fff 0 4px, rgba(110, 140, 170, 0.4) 4.5px 5px, transparent 5.5px) 0 0 / 397px 400px,
+    radial-gradient(circle at 96px 197px, #fff 0 2px, rgba(110, 140, 170, 0.4) 2.5px 3px, transparent 3.5px) 0 0 / 397px 400px,
+    radial-gradient(circle at 254px 263px, #fff 0 3px, rgba(110, 140, 170, 0.4) 3.5px 4px, transparent 4.5px) 0 0 / 397px 400px,
+    radial-gradient(circle at 31px 331px, #fff 0 2px, rgba(110, 140, 170, 0.4) 2.5px 3px, transparent 3.5px) 0 0 / 397px 400px,
+    radial-gradient(circle at 177px 368px, #fff 0 3px, rgba(110, 140, 170, 0.4) 3.5px 4px, transparent 4.5px) 0 0 / 397px 400px;
+  animation: snowfall 18s linear infinite;
+}
+@keyframes snowfall { to { transform: translateY(400px); } }
+@media (prefers-reduced-motion: reduce) { body::after { display: none; } }
