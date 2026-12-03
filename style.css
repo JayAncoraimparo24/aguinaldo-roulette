@@ -272,3 +272,19 @@ body::after {
 /* Snow stays behind the boxes; boxes share one soft corner. */
 body::after { z-index: -1; }
 #name-form, .ring, .total, .card.winner { border-radius: 14px; }
+
+/* The gift shakes, the lid flies open, then the prize pops out. */
+.giftbox { position: relative; width: 110px; height: 100px; margin: 24px auto 4px; animation: shake 0.9s ease-in-out; }
+.giftbox span { position: absolute; display: block; }
+.giftbox .box { left: 8px; bottom: 0; width: 94px; height: 66px; border-radius: 0 0 8px 8px; background: linear-gradient(var(--gold), var(--gold)) center / 16px 100% no-repeat, var(--red); }
+.giftbox .lid { left: 0; top: 14px; width: 110px; height: 24px; border-radius: 5px; background: linear-gradient(var(--gold), var(--gold)) center / 16px 100% no-repeat, var(--red); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2); animation: open-lid 0.7s ease-out 0.9s forwards; }
+.giftbox .lid::before, .giftbox .lid::after { content: ""; position: absolute; bottom: 100%; width: 20px; height: 12px; border: 5px solid var(--gold); border-radius: 50%; }
+.giftbox .lid::before { right: 50%; transform: rotate(20deg); }
+.giftbox .lid::after { left: 50%; transform: rotate(-20deg); }
+.winner .amount { animation: prize-out 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) 1.1s backwards; }
+@keyframes shake { 20%, 60% { transform: rotate(-8deg); } 40%, 80% { transform: rotate(8deg); } }
+@keyframes open-lid { to { transform: translate(46px, -34px) rotate(32deg); } }
+@keyframes prize-out { from { transform: translateY(-50px) scale(0.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .giftbox, .giftbox .lid, .winner .amount { animation: none; }
+}
