@@ -1,0 +1,199 @@
+/* A plain printed Christmas card: cream paper, red and green ink, a little gold. */
+:root {
+  --red: #b8202a;
+  --green: #14533a;
+  --paper: #fbf5e6;
+  --white: #fffdf7;
+  --gold: #f2bd3d;
+  --ink: #2b241c;
+  --soft: #6d6255;
+  --line: #d8ccb0;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  text-align: center;
+  background: var(--paper);
+}
+
+/* Header */
+.header { padding: 22px 16px 14px; background: var(--green); color: var(--white); border-bottom: 6px solid var(--red); }
+.lights { display: none; }
+.title { margin: 0 0 6px; font-family: var(--serif); }
+.title span { display: block; }
+.title-name { font-size: 1.05rem; font-weight: 400; font-style: italic; text-wrap: balance; }
+.title-ribbon { margin-top: 10px; font-size: 0.9rem; letter-spacing: 6px; text-transform: uppercase; }
+.title-main { font-size: clamp(2rem, 9vw, 2.9rem); line-height: 1.15; color: var(--gold); }
+
+/* Sections sit on the paper, divided by lines instead of boxes. */
+main { max-width: 440px; margin: 0 auto; padding: 0 18px; }
+.card { padding: 26px 0; }
+.card + .card { border-top: 1px solid var(--line); }
+h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 1.5rem; color: var(--red); }
+
+/* Welcome */
+.santa {
+  display: block;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  background: var(--green);
+}
+.welcome-text { margin: 18px auto; max-width: 340px; font-family: var(--serif); font-size: 1.1rem; line-height: 1.5; color: var(--green); }
+label { display: block; margin-bottom: 8px; font-weight: 600; }
+
+input, .button:not(.button-small) { width: 100%; max-width: 300px; border-radius: 6px; font: inherit; }
+input { padding: 12px; text-align: center; background: var(--white); border: 1px solid var(--soft); }
+
+.button { padding: 13px 24px; font-weight: 700; font-size: 1.1rem; color: var(--white); background: var(--red); border: 0; cursor: pointer; }
+.button:hover:not(:disabled) { filter: brightness(0.9); }
+.button-small { padding: 6px 14px; font: inherit; font-size: 0.85rem; color: var(--green); background: transparent; border: 1px solid currentColor; border-radius: 6px; }
+#mute-button { color: var(--white); border: 0; text-decoration: underline; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.error { color: var(--red); margin: 8px 0; }
+.error:empty { margin: 8px 0; }
+.muted { color: var(--soft); }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 0.85rem; color: var(--soft); }
+.steps img { display: block; margin: 0 auto 6px; }
+
+/* Game stage: prizes around Santa */
+.ring {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  margin: 16px 0 20px;
+  container-type: inline-size;
+  background: var(--green);
+  border-radius: 8px;
+}
+.slot {
+  position: absolute;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  padding: 3px 8px;
+  font-size: 5cqw;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--green);
+  background: var(--white);
+  border-radius: 4px;
+}
+.p1000 { color: var(--white); background: var(--red); }
+.slot.lit { z-index: 2; color: var(--ink); background: var(--gold); transform: translate(-50%, -50%) scale(1.2); }
+
+/* Santa's pointing arm comes from behind him and turns to the prize. */
+.arm { position: absolute; left: 50%; bottom: 50%; width: 0; height: 40cqw; transform-origin: 50% 100%; }
+.arm::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -5.5cqw;
+  width: 11cqw;
+  height: 40cqw;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 400'%3E%3Crect x='28' y='105' width='54' height='295' rx='22' fill='%23b8202a' stroke='%23fffdf7' stroke-width='4'/%3E%3Crect x='20' y='98' width='70' height='28' rx='12' fill='%23fffdf7'/%3E%3Cg fill='%23d9a07c' stroke='%23fffdf7' stroke-width='4'%3E%3Crect x='42' y='3' width='25' height='65' rx='12'/%3E%3Crect x='25' y='48' width='62' height='52' rx='20'/%3E%3C/g%3E%3Cpath d='M44 66h40M46 80h38' stroke='%23a86f50' stroke-width='4' fill='none'/%3E%3C/svg%3E") top / 100% 100% no-repeat;
+}
+
+.figure { position: absolute; z-index: 1; left: 50%; top: 50%; width: 34cqw; transform: translate(-50%, -50%); }
+.head { width: 34cqw; margin: 0 auto; }
+.face { width: 34cqw; height: 34cqw; border-radius: 50%; background: url("./santa.svg") center / cover; }
+/* Used once the portrait file exists. */
+.face.has-photo { background: var(--green) url("./ninong-santa.png") center top / 112% no-repeat; }
+
+.body {
+  position: relative;
+  width: 28cqw;
+  height: 22cqw;
+  margin: -1cqw auto 0;
+  border-radius: 10cqw 10cqw 3cqw 3cqw;
+  /* Gold buckle, belt, fur hem, white front, then the red suit. */
+  background:
+    linear-gradient(var(--gold), var(--gold)) center 66% / 6cqw 4.6cqw no-repeat,
+    linear-gradient(#222, #222) 0 66% / 100% 3.4cqw no-repeat,
+    linear-gradient(var(--white), var(--white)) bottom / 100% 3cqw no-repeat,
+    linear-gradient(var(--white), var(--white)) center / 4.5cqw 100% no-repeat,
+    var(--red);
+  box-shadow: 0 0 0 2px var(--white);
+}
+/* The waving arm. */
+.body::before {
+  content: "";
+  position: absolute;
+  right: 83%;
+  top: 4cqw;
+  width: 6cqw;
+  height: 15cqw;
+  border-radius: 4cqw;
+  background: linear-gradient(var(--red) 62%, var(--white) 62% 76%, #222 76%);
+  transform-origin: 50% 2cqw;
+  animation: wave 0.9s ease-in-out infinite alternate;
+}
+.legs { width: 18cqw; height: 8cqw; margin: 0 auto; border-left: 7cqw solid #222; border-right: 7cqw solid #222; border-radius: 0 0 3cqw 3cqw; }
+
+#spin-button { font-size: 1.4rem; letter-spacing: 3px; }
+
+/* Winner */
+.winner { animation: pop 0.4s ease-out; }
+.amount { margin: 12px 0; font-family: var(--serif); font-size: 4rem; font-weight: 700; color: var(--green); }
+
+/* Spin history: a ruled gift list. */
+.total { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 0; padding: 10px 14px; color: var(--white); background: var(--red); border-radius: 6px; }
+.total strong { font-family: var(--serif); font-size: 1.7rem; color: var(--gold); }
+.history { max-height: 260px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.history li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; text-align: left; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); }
+.history strong { color: var(--green); }
+.ninong { margin-top: 14px; font-size: 0.9rem; color: var(--soft); }
+.ninong summary { cursor: pointer; }
+.ninong button { margin-top: 10px; }
+
+footer { padding: 18px 16px 24px; font-family: var(--serif); font-style: italic; color: var(--white); background: var(--green); }
+
+/* Confetti */
+#confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+#confetti span { position: absolute; top: -20px; width: 9px; height: 14px; animation: fall 2.8s linear forwards; }
+
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+@keyframes pop { from { transform: scale(0.9); opacity: 0; } }
+@keyframes wave { from { transform: rotate(115deg); } to { transform: rotate(160deg); } }
+
+/* Turn off movement for people who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .winner, .body::before { animation: none; }
+  .body::before { transform: rotate(135deg); }
+  #confetti { display: none; }
+}
+
+/* Details: each part has its own job and its own look. */
+
+/* Buttons: solid, with a darker lower edge that sinks when pressed. */
+.button { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.28); padding-bottom: 15px; }
+.button:active:not(:disabled) { box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.28); transform: translateY(2px); }
+#spin-button { background: var(--gold); color: var(--ink); border: 2px solid var(--ink); border-radius: 40px; font-family: var(--serif); }
+.button-small:not(#mute-button) { border-radius: 20px; padding: 7px 18px; }
+
+/* Name form: written on a gift tag. */
+#name-form { position: relative; padding: 28px 16px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+#name-form::before { content: ""; position: absolute; top: 9px; left: 50%; width: 10px; height: 10px; margin-left: -7px; border: 2px solid var(--line); border-radius: 50%; background: var(--paper); }
+input { border-width: 0 0 2px; border-radius: 0; font-size: 1.1rem; }
+
+/* Stage: a gold line inside the green, like a framed card. */
+.ring { outline: 2px solid var(--gold); outline-offset: -7px; }
+
+/* Winner: a stamped gift certificate. */
+.card.winner { margin: 12px 0; padding: 24px 16px; background: var(--white); border: 6px double var(--red); }#mute-button { box-shadow: none; }
+
+/* Main buttons share the rounded shape of SPIN. */
+.button:not(.button-small) { border-radius: 40px; }
+.title-main { font-size: clamp(1.6rem, 8vw, 2.9rem); }

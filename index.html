@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roulette Christmas Aguinaldo</title>
+  <link rel="icon" href="./gift.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="lights" aria-hidden="true"></div>
+    <h1 class="title">
+      <span class="title-name">Merry Christmas and Happy New Year</span>
+      <span class="title-ribbon">Roulette</span>
+      <span class="title-main">Christmas Aguinaldo</span>
+    </h1>
+    <button id="mute-button" class="button button-small" type="button">Sound: On</button>
+  </header>
+
+  <main>
+    <section id="welcome" class="card welcome">
+      <!-- Portrait file: ./ninong-santa.png. A drawing is shown if it is missing. -->
+      <div class="portrait">
+        <img id="santa-photo" class="santa" src="./ninong-santa.png" alt="Santa Claus" width="200" height="200">
+      </div>
+      <p class="welcome-text">Ho Ho Ho! Merry Christmas, Inaanak! Welcome to Roulette Christmas Aguinaldo!</p>
+      <form id="name-form" novalidate>
+        <label for="name-input">Your first name or nickname</label>
+        <input id="name-input" type="text" maxlength="20" autocomplete="off" placeholder="e.g. Mika">
+        <p id="name-error" class="error" role="alert"></p>
+        <button class="button" type="submit">Start</button>
+      </form>
+      <ol class="steps">
+        <li><span><img src="./pencil.svg" alt="" width="30" height="30"></span>Type your name</li>
+        <li><span><img src="./rotate-cw.svg" alt="" width="30" height="30"></span>Press SPIN</li>
+        <li><span><img src="./lucide-gift.svg" alt="" width="30" height="30"></span>Get your gift</li>
+      </ol>
+    </section>
+
+    <section id="game" class="card" hidden>
+      <h2 id="greeting"></h2>
+      <p class="muted">Press SPIN and see where Santa points!</p>
+      <div id="wheel" class="ring" role="img" aria-label="Santa pointing at prizes">
+        <div class="arm"></div>
+        <div class="figure">
+          <div class="head">
+            <div id="face" class="face"></div>
+          </div>
+          <div class="body"></div>
+          <div class="legs"></div>
+        </div>
+      </div>
+      <p><button id="spin-button" class="button" type="button">SPIN</button></p>
+      <button id="change-name-button" class="button button-small" type="button">Change name</button>
+    </section>
+
+    <section id="winner" class="card winner" hidden aria-live="polite">
+      <img src="./gift.svg" alt="" width="56" height="56">
+      <h2 id="winner-message"></h2>
+      <p id="winner-amount" class="amount"></p>
+      <p id="winner-blessing"></p>
+      <p id="winner-date" class="muted"></p>
+      <button id="again-button" class="button" type="button">Spin Again</button>
+    </section>
+
+    <section class="card">
+      <h2>Spin History</h2>
+      <p class="total">Total aguinaldo: <strong id="total">₱0</strong></p>
+      <p id="storage-note" class="error" role="status"></p>
+      <p id="history-empty" class="muted">No spins yet.</p>
+      <ul id="history-list" class="history"></ul>
+      <details class="ninong">
+        <summary>For Ninong</summary>
+        <button id="reset-button" class="button button-small" type="button">Reset history</button>
+      </details>
+    </section>
+  </main>
+
+  <div id="confetti" aria-hidden="true"></div>
+  <footer>Merry Christmas and Happy New Year!</footer>
+</body>
+</html>
