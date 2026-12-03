@@ -197,3 +197,4 @@ input { border-width: 0 0 2px; border-radius: 0; font-size: 1.1rem; }
 /* Main buttons share the rounded shape of SPIN. */
 .button:not(.button-small) { border-radius: 40px; }
 .title-main { font-size: clamp(1.6rem, 8vw, 2.9rem); }
+.show-ninong { font-weight: 700; font-size: 1.15rem; color: var(--red); }

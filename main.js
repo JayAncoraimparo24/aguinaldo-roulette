@@ -43,8 +43,22 @@ function saveHistory() {
   }
 }
 
+// One aguinaldo per name on this device.
+function hasSpun(name) {
+  return history.some((record) => record.name.toLowerCase() === name.toLowerCase());
+}
+
+const alreadyMessage = (name) => `${name} already got an aguinaldo. Merry Christmas!`;
+
+function backToStart() {
+  playerName = "";
+  $("name-input").value = "";
+  $("name-error").textContent = "";
+  ui.showWelcome();
+}
+
 async function spin() {
-  if (spinning || !playerName) return;
+  if (spinning || !playerName || hasSpun(playerName)) return;
   spinning = true;
   ui.setSpinning(true);
   $("winner").hidden = true;
@@ -65,6 +79,7 @@ async function spin() {
   } finally {
     spinning = false;
     ui.setSpinning(false);
+    $("spin-button").disabled = hasSpun(playerName);
   }
 }
 
@@ -76,6 +91,11 @@ $("name-form").addEventListener("submit", (event) => {
     return;
   }
   $("name-error").textContent = "";
+  if (hasSpun(name)) {
+    $("name-error").textContent = alreadyMessage(name);
+    return;
+  }
+  $("spin-button").disabled = false;
   playerName = name;
   ui.showGame(name);
   ui.startMusic();
@@ -83,16 +103,12 @@ $("name-form").addEventListener("submit", (event) => {
 
 $("spin-button").addEventListener("click", spin);
 $("again-button").addEventListener("click", () => {
-  ui.hideWinner();
-  ui.startMusic();
+  backToStart();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 $("mute-button").addEventListener("click", ui.toggleMute);
 
-$("change-name-button").addEventListener("click", () => {
-  playerName = "";
-  $("name-input").value = "";
-  ui.showWelcome();
-});
+$("change-name-button").addEventListener("click", backToStart);
 
 // Reset needs two presses, so it is not done by accident.
 let resetTimer = null;
