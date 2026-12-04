@@ -63,7 +63,9 @@ export function spinTo(ring, prizeIndex) {
         requestAnimationFrame(frame);
       } else {
         position = target;
-        resolve();
+        const before = SLOTS[(target + SLOTS.length - 1) % SLOTS.length];
+        const after = SLOTS[(target + 1) % SLOTS.length];
+        resolve(before === 1000 || after === 1000); // Muntik na sa 1,000.
       }
     }
     requestAnimationFrame(frame);

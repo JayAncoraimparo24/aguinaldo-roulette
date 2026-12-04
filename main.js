@@ -67,7 +67,9 @@ async function spin() {
     const index = pickPrizeIndex();
     ui.stopMusic();
     ui.playSpinSound();
-    await spinTo(wheel, index);
+    $("winner-joke").hidden = true;
+    const nearJoke = await spinTo(wheel, index);
+    $("winner-joke").hidden = !nearJoke;
 
     const record = { name: playerName, prize: PRIZES[index], time: Date.now() };
     history.push(record);
@@ -145,6 +147,58 @@ else photo.addEventListener("error", useDrawing, { once: true });
 const probe = new Image();
 probe.addEventListener("load", () => $("face").classList.add("has-photo"));
 probe.src = "./ninong-santa.png"; // Same file as the welcome photo.
+
+// Draws the latest winner as a picture the inaanak can keep.
+function saveCard() {
+  const record = history.at(-1);
+  if (!record) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const pen = canvas.getContext("2d");
+  const write = (text, y, size, color) => {
+    pen.fillStyle = color;
+    pen.font = `bold ${size}px Georgia, serif`;
+    pen.fillText(text, 540, y, 920);
+  };
+
+  pen.fillStyle = "#fbf5e6";
+  pen.fillRect(0, 0, 1080, 1350);
+  pen.strokeStyle = "#b8202a";
+  pen.lineWidth = 24;
+  pen.strokeRect(40, 40, 1000, 1270);
+  pen.textAlign = "center";
+  write("Christmas Aguinaldo", 170, 76, "#14533a");
+
+  if (probe.naturalWidth) {
+    const side = Math.min(probe.naturalWidth, probe.naturalHeight);
+    pen.save();
+    pen.beginPath();
+    pen.arc(540, 480, 240, 0, 2 * Math.PI);
+    pen.fillStyle = "#14533a";
+    pen.fill();
+    pen.clip();
+    pen.drawImage(probe, (probe.naturalWidth - side) / 2, 0, side, side, 300, 240, 480, 480);
+    pen.restore();
+  }
+
+  write(record.name, 850, 72, "#2b241c");
+  write(`₱${record.prize}`, 1040, 180, "#b8202a");
+  write(new Date(record.time).toLocaleDateString("en-PH", { dateStyle: "long" }), 1130, 40, "#6d6255");
+  write("God bless you all!", 1230, 54, "#14533a");
+
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "aguinaldo-card.png";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
+}
+
+$("save-card-button").addEventListener("click", saveCard);
 
 drawWheel(wheel);
 ui.renderHistory(history);
