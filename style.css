@@ -288,3 +288,29 @@ body::after { z-index: -1; }
 @media (prefers-reduced-motion: reduce) {
   .giftbox, .giftbox .lid, .winner .amount { animation: none; }
 }
+
+/* Santa dances: sways and hops, in the portrait and in the game. */
+.portrait, .figure { animation: dance 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
+.legs { animation: step 1.2s ease-in-out infinite; }
+@keyframes dance {
+  0%, 50%, 100% { translate: 0 0; rotate: 0deg; }
+  25% { translate: -8px -9px; rotate: -7deg; }
+  75% { translate: 8px -9px; rotate: 7deg; }
+}
+@keyframes step { 25% { transform: skewX(12deg); } 75% { transform: skewX(-12deg); } }
+@media (prefers-reduced-motion: reduce) { .portrait, .figure, .legs { animation: none; } }
+/* One matching box style: same white, border and corner. */
+#name-form::before { display: none; }
+#name-form { padding-top: 18px; }
+#name-form, .history { background: var(--white); border: 1px solid var(--line); border-radius: 14px; }
+.history { margin-top: 10px; }
+.history:empty { display: none; }
+.history li:last-child { border-bottom: 0; }
+/* A rounded, 3D-like look: light from the upper left, shade on the lower right. */
+.face { position: relative; }
+.face::after, .body::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.face::after { box-shadow: inset -2cqw -2cqw 4cqw rgba(0, 0, 0, 0.4), inset 1cqw 1cqw 3cqw rgba(255, 255, 255, 0.3); }
+.body::after { background: linear-gradient(100deg, rgba(255, 255, 255, 0.28), transparent 35% 60%, rgba(0, 0, 0, 0.35)); }
+.figure { filter: drop-shadow(1.5cqw 2.5cqw 2cqw rgba(0, 0, 0, 0.5)); }
+.arm::after { filter: drop-shadow(1cqw 1.5cqw 1cqw rgba(0, 0, 0, 0.4)); }
+.santa { box-shadow: 0 12px 18px rgba(0, 0, 0, 0.3), inset 0 0 0 2px rgba(0, 0, 0, 0.2); filter: contrast(1.05) saturate(1.05); }
