@@ -257,13 +257,13 @@ body::after {
   z-index: 4;
   pointer-events: none;
   background:
-    radial-gradient(circle at 37px 52px, #fff 0 3px, rgba(110, 140, 170, 0.4) 3.5px 4px, transparent 4.5px) 0 0 / 397px 400px,
-    radial-gradient(circle at 211px 18px, #fff 0 2px, rgba(110, 140, 170, 0.4) 2.5px 3px, transparent 3.5px) 0 0 / 397px 400px,
-    radial-gradient(circle at 318px 140px, #fff 0 4px, rgba(110, 140, 170, 0.4) 4.5px 5px, transparent 5.5px) 0 0 / 397px 400px,
-    radial-gradient(circle at 96px 197px, #fff 0 2px, rgba(110, 140, 170, 0.4) 2.5px 3px, transparent 3.5px) 0 0 / 397px 400px,
-    radial-gradient(circle at 254px 263px, #fff 0 3px, rgba(110, 140, 170, 0.4) 3.5px 4px, transparent 4.5px) 0 0 / 397px 400px,
-    radial-gradient(circle at 31px 331px, #fff 0 2px, rgba(110, 140, 170, 0.4) 2.5px 3px, transparent 3.5px) 0 0 / 397px 400px,
-    radial-gradient(circle at 177px 368px, #fff 0 3px, rgba(110, 140, 170, 0.4) 3.5px 4px, transparent 4.5px) 0 0 / 397px 400px;
+    radial-gradient(circle at 37px 52px, #fff 0 3px, rgba(110, 140, 170, 0.4) 3.5px 4px, transparent 4.5px) 50% 0 / 397px 400px,
+    radial-gradient(circle at 211px 18px, #fff 0 2px, rgba(110, 140, 170, 0.4) 2.5px 3px, transparent 3.5px) 50% 0 / 397px 400px,
+    radial-gradient(circle at 318px 140px, #fff 0 4px, rgba(110, 140, 170, 0.4) 4.5px 5px, transparent 5.5px) 50% 0 / 397px 400px,
+    radial-gradient(circle at 96px 197px, #fff 0 2px, rgba(110, 140, 170, 0.4) 2.5px 3px, transparent 3.5px) 50% 0 / 397px 400px,
+    radial-gradient(circle at 254px 263px, #fff 0 3px, rgba(110, 140, 170, 0.4) 3.5px 4px, transparent 4.5px) 50% 0 / 397px 400px,
+    radial-gradient(circle at 31px 331px, #fff 0 2px, rgba(110, 140, 170, 0.4) 2.5px 3px, transparent 3.5px) 50% 0 / 397px 400px,
+    radial-gradient(circle at 177px 368px, #fff 0 3px, rgba(110, 140, 170, 0.4) 3.5px 4px, transparent 4.5px) 50% 0 / 397px 400px;
   animation: snowfall 18s linear infinite;
 }
 @keyframes snowfall { to { transform: translateY(400px); } }
